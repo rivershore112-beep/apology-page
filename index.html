@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can We Start Again?</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(-45deg,#ff758c,#ff7eb3,#ffc3a0,#ffdde1);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:90%;
+    max-width:800px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    padding:40px;
+    text-align:center;
+    color:white;
+    box-shadow:0 0 30px rgba(255,255,255,0.3);
+    animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+    text-shadow:0 0 15px rgba(255,255,255,0.8);
+}
+
+.message{
+    font-size:1.3rem;
+    min-height:120px;
+    line-height:1.8;
+    transition:0.5s;
+}
+
+.btn{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    font-size:1.1rem;
+    cursor:pointer;
+    background:white;
+    color:#ff4d6d;
+    font-weight:bold;
+    transition:.4s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px white;
+}
+
+.footer{
+    margin-top:30px;
+    font-size:1.2rem;
+    opacity:0;
+    animation:showFooter 2s ease forwards;
+    animation-delay:18s;
+}
+
+@keyframes showFooter{
+    to{
+        opacity:1;
+    }
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation:float linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💖 I'm Sorry 💖</h1>
+
+<div class="message" id="message">
+I never wanted to hurt you.
+</div>
+
+<button class="btn" onclick="restartMessages()">
+Read Again ❤️
+</button>
+
+<div class="footer">
+✨ No matter what happened, I still value you. <br><br>
+Would you give us one more chance to start again? 💕
+</div>
+
+</div>
+
+<script>
+
+const messages=[
+"I never wanted to hurt you.",
+"I'm sorry for every mistake I've made.",
+"I'm sorry for every moment that caused you pain.",
+"I'm sorry for every misunderstanding between us.",
+"You deserved better from me.",
+"If I could change the past, I would.",
+"I miss the smiles, the conversations, and the moments we shared.",
+"No apology can undo everything, but it comes from my heart.",
+"I've learned from my mistakes and I truly regret them.",
+"All I ask is one chance to make things right.",
+"Let's leave the pain behind and create new memories.",
+"Can we start again? ❤️"
+];
+
+let index=0;
+const msg=document.getElementById("message");
+
+function showMessages(){
+    if(index<messages.length){
+        msg.style.opacity=0;
+
+        setTimeout(()=>{
+            msg.innerHTML=messages[index];
+            msg.style.opacity=1;
+            index++;
+        },500);
+    }
+}
+
+setInterval(showMessages,3000);
+
+function restartMessages(){
+    index=0;
+}
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    heart.style.animationDuration=(Math.random()*5+5)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
